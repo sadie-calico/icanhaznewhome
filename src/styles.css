@@ -186,6 +186,12 @@ a:focus-visible, button:focus-visible {
     margin: 1rem 0 2.5rem;
 }
 
+@media (max-width: 600px) {
+    .form-embed iframe {
+        height: 84rem;
+    }
+}
+
 /* ---- Photo gallery ----
    Responsive grid: ~5 columns on wide screens, exactly 2 on phones. */
 .gallery {
