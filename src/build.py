@@ -20,12 +20,30 @@ THUMB_MAX = 500  # px, longest side
 CATS = {
     "sadie": {
         "name": "Sadie",
-        "description": "TODO: describe Sadie",
+        "description": (
+            "Sadie is a very affectionate, talkative six-year-old who adores "
+            "people — she'll sit on your lap or curl up on the pillow next to "
+            "you, and she's great with kids too. She's clever and "
+            "food-motivated, so teaching her to come when called should be "
+            "easy. She has a dominant streak with other animals, so she'd be "
+            "happiest as your only pet or with a companion who won't be pushed "
+            "around. She's spayed, healthy, and indoor-only; her vaccinations "
+            "just need updating."
+        ),
         "youtube": [],  # YouTube video IDs, e.g. ["dQw4w9WgXcQ"]
     },
     "hope": {
         "name": "Hope",
-        "description": "TODO: describe Hope",
+        "description": (
+            "Hope is a warm but independent six-year-old who shows affection "
+            "by keeping you company — she'll happily hang out nearby and "
+            "loves being talked to. She enjoys petting on her own terms and "
+            "tolerates being picked up, though she'd rather keep her feet on "
+            "the ground. She's fine with kids and other animals who respect "
+            "her space, and she'd probably blossom in a calm home where she "
+            "has quiet spots to herself. She's spayed, healthy, and "
+            "indoor-only; her vaccinations will need updating."
+        ),
         "youtube": [],
     },
 }
@@ -73,9 +91,9 @@ def process_photos(slug, photos):
     return pairs
 
 
-def gallery_html(pairs, prefix):
+def gallery_html(pairs, prefix, cat_name):
     items = [
-        f'            <a href="{prefix}{orig}"><img src="{prefix}{thumb}" loading="lazy" alt=""></a>'
+        f'            <a href="{prefix}{orig}"><img src="{prefix}{thumb}" loading="lazy" alt="{cat_name}"></a>'
         for orig, thumb in pairs
     ]
     return "\n".join(items)
@@ -86,7 +104,9 @@ def videos_html(video_ids, cat_name):
         return ""
     embeds = "\n".join(
         f'            <iframe src="https://www.youtube.com/embed/{vid}" '
-        f'title="{cat_name} video" allowfullscreen></iframe>'
+        f'title="{cat_name} video" loading="lazy" '
+        f'allow="accelerometer; autoplay; clipboard-write; encrypted-media; '
+        f'gyroscope; picture-in-picture" allowfullscreen></iframe>'
         for vid in video_ids
     )
     return (
@@ -123,7 +143,7 @@ def main():
             "cat.html",
             catName=name,
             description=html.escape(cat["description"]),
-            gallery=gallery_html(pairs, "../"),
+            gallery=gallery_html(pairs, "../", name),
             videos=videos_html(cat["youtube"], name),
         )
         page_dir = OUT / slug

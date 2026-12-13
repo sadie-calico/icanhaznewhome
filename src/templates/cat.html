@@ -3,12 +3,22 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{catName}}</title>
+    <title>{{catName}} · Cats Looking for a Home</title>
+    <meta name="description" content="Meet {{catName}}, an affectionate indoor cat looking for a forever home.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='%23c96f2e'%3E%3Cellipse cx='32' cy='42' rx='14' ry='10'/%3E%3Cellipse cx='14' cy='28' rx='6' ry='8'/%3E%3Cellipse cx='26' cy='16' rx='6' ry='8'/%3E%3Cellipse cx='38' cy='16' rx='6' ry='8'/%3E%3Cellipse cx='50' cy='28' rx='6' ry='8'/%3E%3C/g%3E%3C/svg%3E">
     <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
     <main>
-        <p><a href="../index.html">&larr; All cats</a></p>
+        <p class="back"><a href="../index.html">&larr; All cats</a></p>
+
+        <svg class="paw" viewBox="0 0 64 64" aria-hidden="true">
+            <ellipse cx="32" cy="42" rx="14" ry="10"/>
+            <ellipse cx="14" cy="28" rx="6" ry="8"/>
+            <ellipse cx="26" cy="16" rx="6" ry="8"/>
+            <ellipse cx="38" cy="16" rx="6" ry="8"/>
+            <ellipse cx="50" cy="28" rx="6" ry="8"/>
+        </svg>
         <h1>{{catName}}</h1>
         <p class="intro">{{description}}</p>
 
@@ -17,6 +27,57 @@
         </div>
 
 {{videos}}
+
+        <p class="cta">Interested in adopting {{catName}}? Contact details coming soon!</p>
+        <p class="back"><a href="../index.html">&larr; All cats</a></p>
     </main>
+
+    <div class="lightbox" id="lightbox" hidden>
+        <span class="lb-count" id="lb-count"></span>
+        <button type="button" class="lb-close" id="lb-close" aria-label="Close">&times;</button>
+        <button type="button" class="lb-prev" id="lb-prev" aria-label="Previous photo">&lsaquo;</button>
+        <img id="lightbox-img" alt="{{catName}}">
+        <button type="button" class="lb-next" id="lb-next" aria-label="Next photo">&rsaquo;</button>
+    </div>
+    <script>
+        (function () {
+            var links = Array.prototype.slice.call(document.querySelectorAll(".gallery a"));
+            if (!links.length) return;
+            var box = document.getElementById("lightbox");
+            var img = document.getElementById("lightbox-img");
+            var count = document.getElementById("lb-count");
+            var current = 0;
+            function show(i) {
+                current = (i + links.length) % links.length;
+                img.src = links[current].href;
+                count.textContent = current + 1 + " / " + links.length;
+                box.hidden = false;
+                document.body.style.overflow = "hidden";
+            }
+            function hide() {
+                box.hidden = true;
+                img.removeAttribute("src");
+                document.body.style.overflow = "";
+            }
+            links.forEach(function (link, i) {
+                link.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    show(i);
+                });
+            });
+            document.getElementById("lb-close").addEventListener("click", hide);
+            document.getElementById("lb-prev").addEventListener("click", function () { show(current - 1); });
+            document.getElementById("lb-next").addEventListener("click", function () { show(current + 1); });
+            box.addEventListener("click", function (e) {
+                if (e.target === box) hide();
+            });
+            document.addEventListener("keydown", function (e) {
+                if (box.hidden) return;
+                if (e.key === "Escape") hide();
+                else if (e.key === "ArrowLeft") show(current - 1);
+                else if (e.key === "ArrowRight") show(current + 1);
+            });
+        })();
+    </script>
 </body>
 </html>
