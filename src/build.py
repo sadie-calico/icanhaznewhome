@@ -160,6 +160,11 @@ def main():
 
     index = render("index.html", cards="\n".join(cards))
     (OUT / "index.html").write_text(index)
+
+    contact_dir = OUT / "contact"
+    contact_dir.mkdir()
+    (contact_dir / "index.html").write_text(render("contact.html"))
+
     print(f"Done -> {OUT}")
 
 
